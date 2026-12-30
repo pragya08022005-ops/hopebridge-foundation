@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HopeBridge Admin Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #253047;
+}
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #173b35;
+    color: white;
+    position: fixed;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    margin-bottom: 35px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 7px;
+    text-align: left;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #2c6558;
+}
+
+.main {
+    margin-left: 230px;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logout {
+    background: #b83e3e;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0000000d;
+}
+
+.card h3 {
+    color: #657080;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.section {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.section.active {
+    display: block;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f4f6f9;
+    padding: 15px;
+    border-radius: 7px;
+    overflow-x: auto;
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 145px;
+        padding: 15px 8px;
+    }
+
+    .main {
+        margin-left: 145px;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>HopeBridge</h2>
+    <button class="active" onclick="showSection('overview', this)">Overview</button>
+    <button onclick="showSection('volunteers', this)">Volunteers</button>
+    <button onclick="showSection('messages', this)">Messages</button>
+    <button onclick="showSection('campaigns', this)">Campaigns</button>
+</aside>
+
+<main class="main">
+
+<header>
+    <h1>Admin Dashboard</h1>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div id="overview" class="section active">
+    <h2>Overview</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Volunteers</h3>
+            <p id="volunteerCount">...</p>
+        </div>
+        <div class="card">
+            <h3>Messages</h3>
+            <p id="messageCount">...</p>
+        </div>
+        <div class="card">
+            <h3>Campaigns</h3>
+            <p id="campaignCount">...</p>
+        </div>
+    </div>
+</div>
+
+<div id="volunteers" class="section">
+    <h2>Volunteers</h2>
+    <pre id="volunteerData">Loading...</pre>
+</div>
+
+<div id="messages" class="section">
+    <h2>Messages</h2>
+    <pre id="messageData">Loading...</pre>
+</div>
+
+<div id="campaigns" class="section">
+    <h2>Campaign Management</h2>
+
+    <button onclick="showAddCampaign()">
+        + Add New Campaign
+    </button>
+
+    <div id="campaignForm" style="display:none; margin-top:20px;">
+        <h3 id="formTitle">Add Campaign</h3>
+
+        <input id="campaignTitle" placeholder="Campaign title"><br><br>
+
+        <textarea id="campaignText" placeholder="Campaign description"></textarea><br><br>
+
+        <input id="campaignGoal" type="number" placeholder="Fundraising goal"><br><br>
+
+        <input id="campaignRaised" type="number" placeholder="Amount raised"><br><br>
+
+        <button onclick="saveCampaign()">Save Campaign</button>
+        <button onclick="document.getElementById('campaignForm').style.display='none'">
+            Cancel
+        </button>
+    </div>
+
+    <div id="campaignTable" style="margin-top:25px;">
+        Loading campaigns...
+    </div>
+</div>
+
+</main>
+
+<script>
+const API_URL = "http://127.0.0.1:8000";
+const token = sessionStorage.getItem("hopebridge_token");
+
+if (!token) {
+    window.location.href = "admin.html";
+}
+
+function showSection(sectionId, button) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.querySelectorAll(".sidebar button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+    button.classList.add("active");
+}
+
+async function loadData(endpoint, elementId, countId) {
+    try {
+        const response = await fetch(API_URL + endpoint, {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        document.getElementById(elementId).textContent =
+            JSON.stringify(data, null, 2);
+
+        if (countId) {
+            const count = Array.isArray(data)
+                ? data.length
+                : Array.isArray(data.items)
+                    ? data.items.length
+                    : "Loaded";
+
+            document.getElementById(countId).textContent = count;
+        }
+
+    } catch (error) {
+        document.getElementById(elementId).textContent =
+            "Unable to load data: " + error.message;
+    }
+}
+
+loadData("/api/admin/volunteers", "volunteerData", "volunteerCount");
+loadData("/api/admin/messages", "messageData", "messageCount");
+loadData("/api/admin/campaigns", "campaignData", "campaignCount");
+
+function logout() {
+    sessionStorage.removeItem("hopebridge_token");
+    window.location.href = "admin.html";
+}
+let editingCampaignId = null;
+
+async function showAddCampaign() {
+    editingCampaignId = null;
+
+    document.getElementById("formTitle").textContent = "Add Campaign";
+    document.getElementById("campaignTitle").value = "";
+    document.getElementById("campaignText").value = "";
+    document.getElementById("campaignGoal").value = "";
+    document.getElementById("campaignRaised").value = "";
+
+    document.getElementById("campaignForm").style.display = "block";
+}
+
+async function loadCampaignTable() {
+    const response = await fetch(API_URL + "/api/admin/campaigns", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const campaigns = await response.json();
+
+    const table = document.getElementById("campaignTable");
+
+    const items = Array.isArray(campaigns)
+        ? campaigns
+        : campaigns.items || [];
+
+    table.innerHTML = `
+        <table border="1" cellpadding="10" cellspacing="0"
+        style="width:100%; border-collapse:collapse;">
+            <tr>
+                <th>ID</th>
+                <th>Campaign</th>
+                <th>Goal</th>
+                <th>Raised</th>
+                <th>Action</th>
+            </tr>
+
+            ${items.map(c => `
+                <tr>
+                    <td>${c.id}</td>
+                    <td>${c.title}</td>
+                    <td>${c.goal}</td>
+                    <td>${c.raised}</td>
+                    <td>
+                        <button onclick="editCampaign(${c.id})">
+                            Edit
+                        </button>
+                    </td>
+                </tr>
+            `).join("")}
+        </table>
+    `;
+
+    document.getElementById("campaignCount").textContent = items.length;
+}
+
+async function editCampaign(id) {
+    const response = await fetch(API_URL + "/api/admin/campaigns", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const campaigns = await response.json();
+    const items = Array.isArray(campaigns)
+        ? campaigns
+        : campaigns.items || [];
+
+    const campaign = items.find(c => c.id === id);
+
+    if (!campaign) return;
+
+    editingCampaignId = id;
+
+    document.getElementById("formTitle").textContent = "Edit Campaign";
+    document.getElementById("campaignTitle").value = campaign.title;
+    document.getElementById("campaignText").value = campaign.text || "";
+    document.getElementById("campaignGoal").value = campaign.goal;
+    document.getElementById("campaignRaised").value = campaign.raised;
+
+    document.getElementById("campaignForm").style.display = "block";
+}
+
+async function saveCampaign() {
+    alert("Campaign saving will be connected in the next step.");
+}
+
+loadCampaignTable();
+</script>
+
+</body>
+</html>

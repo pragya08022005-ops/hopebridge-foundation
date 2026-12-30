@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HopeBridge Foundation | Communities that thrive</title>
+  <meta name="description" content="Portfolio demonstration website for a fictional NGO.">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#home" aria-label="HopeBridge Foundation, go to home">
+    <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true"><path d="M2 24Q20-8 38 24M2 20h36M12 11v9M20 8v12M28 11v9" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    HopeBridge Foundation
+  </a>
+  <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About Us</a><a href="#work">Our Work</a>
+    <a href="#campaigns">Campaigns</a><a href="#volunteer">Volunteer</a><a href="#contact">Contact</a>
+    <button class="btn gold donate">Donate</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="home" class="hero">
+    <div>
+      <h1>Build the bridge from hope to opportunity</h1>
+      <p>We work alongside communities so that children can learn, women can lead and neighbourhoods can flourish.</p>
+      <a class="btn gold" href="#work">Explore Our Work</a>
+      <a class="btn ghost" href="#volunteer">Become a Volunteer</a>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2>About us</h2>
+    <p class="lead">HopeBridge Foundation is a fictional community organisation created for this demonstration. We believe lasting change starts with local voices.</p>
+    <div class="split">
+      <article><h3>Our mission</h3><p>To expand access to education, livelihoods and a healthy environment through community partnership.</p></article>
+      <article><h3>Our vision</h3><p>A world where every person has a fair chance to shape their own future.</p></article>
+      <article><h3>Our values</h3><ul><li>Dignity in every interaction</li><li>Transparency with supporters</li><li>Community-led decisions</li><li>Care for the planet</li></ul></article>
+    </div>
+    <div class="stats" id="aboutStats"></div>
+    <p class="note">Fictional demonstration data.</p>
+  </section>
+
+  <section id="work" class="band"><div class="wrap">
+    <h2>Our work</h2>
+    <div class="grid four" id="workGrid"></div>
+  </div></section>
+
+  <section id="impact" class="dark"><div class="wrap">
+    <h2>Our impact</h2>
+    <div class="stats" id="impactStats"></div>
+    <p class="note">All figures are fictional demonstration data.</p>
+  </div></section>
+
+  <section id="campaigns" class="wrap">
+    <h2>Campaigns</h2>
+    <p class="lead">Demonstration campaigns only. No real funds are being raised.</p>
+    <div class="grid three" id="campaignGrid"></div>
+  </section>
+
+  <section id="volunteer" class="band"><div class="wrap two">
+    <div><h2>Volunteer with us</h2><p class="lead">Share your time and skills. This is a portfolio demo: details you submit are stored in its database so our team can contact you. Please use test data.</p></div>
+    <form id="volunteerForm" novalidate>
+      <p>All fields are required.</p>
+      <div class="summary" tabindex="-1" hidden></div>
+      <div class="field"><label for="v-name">Full name</label><input id="v-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="v-email">Email</label><input id="v-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="v-phone">Phone number</label><small id="v-phone-hint">7 to 15 digits, for example +00 0000 000000</small><input id="v-phone" aria-describedby="v-phone-hint" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="field"><label for="v-interest">Area of interest</label><select id="v-interest" name="interest" required><option value="">Choose one</option><option>Child education</option><option>Women empowerment</option><option>Environmental protection</option><option>Community development</option></select></div>
+      <div class="field"><label for="v-skills">Skills</label><small id="v-skills-hint">For example: teaching, design, first aid</small><textarea id="v-skills" aria-describedby="v-skills-hint" name="skills" rows="3" required></textarea></div>
+      <div class="field"><label for="v-availability">Availability</label><select id="v-availability" name="availability" required><option value="">Choose one</option><option>Weekdays</option><option>Weekends</option><option>Flexible</option></select></div>
+      <button class="btn green">Register interest</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div></section>
+
+  <section class="wrap">
+    <h2>Voices from the community</h2>
+    <p class="note">Illustrative testimonials from fictional people.</p>
+    <div class="grid three" id="quotes"></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Gallery</h2>
+    <p class="note">Stock photography for illustration. Select a photo to enlarge it.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="contact" class="band"><div class="wrap two">
+    <div><h2>Contact us</h2><address>12 Example Lane, Sample City<br>hello@hopebridge.example<br>+00 0000 000000</address><p class="note">Placeholder details. Messages you send are stored so we can reply; please use test data.</p></div>
+    <form id="contactForm" novalidate>
+      <p>All fields are required.</p>
+      <div class="summary" tabindex="-1" hidden></div>
+      <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="c-message">Message</label><small id="c-message-hint">At least 10 characters</small><textarea id="c-message" aria-describedby="c-message-hint" name="message" rows="4" required></textarea></div>
+      <button class="btn green">Send message</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer class="dark"><div class="wrap">
+  <p class="logo">HopeBridge Foundation</p>
+  <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#work">Our Work</a><a href="#campaigns">Campaigns</a><a href="#volunteer">Volunteer</a><a href="#contact">Contact</a></nav>
+  <div class="social">
+    <button data-social="Facebook" aria-label="Facebook">f</button>
+    <button data-social="Instagram" aria-label="Instagram">◎</button>
+    <button data-social="LinkedIn" aria-label="LinkedIn">in</button>
+    <button data-social="X" aria-label="X">𝕏</button>
+  </div>
+  <p>hello@hopebridge.example · +00 0000 000000</p>
+  <p>© <span id="year"></span> HopeBridge Foundation. Fictional portfolio project.</p>
+</div></footer>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <button type="button" class="btn green close">Close</button>
+  <div id="modalBody"></div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
